@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>턴레터: 가족이 함께 보는 반려동물 약 기록</title>
+<meta name="claude:search" content="반려동물 약 기록 앱 턴레터의 출시 알림 페이지 시안입니다. 가족이 번갈아 약을 줄 때 누가 언제 줬는지 확인하는 기록 카드, 잘 때 호흡수 세기, 병원용 한 장 리포트를 소개하고 구글 플레이 사전 등록이나 인스타그램으로 출시 소식을 받게 합니다. 숲색 첫 화면과 종이색 본문의 앱 소개 랜딩 페이지입니다.">
+<meta name="description" content="매일 약을 먹는 개·고양이를 가족이 번갈아 챙길 때, 약 주기 전에 누가 언제 줬는지 먼저 확인하는 기록 앱. 안드로이드 1월 출시 예정.">
+<meta property="og:title" content="턴레터: 가족이 함께 보는 반려동물 약 기록">
+<meta property="og:description" content="아침 약, 벌써 줬나? 약 주기 전에 누가 언제 줬는지 가족 모두 같은 화면에서 확인해요.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--forest:#123F38;--sun:#FFD43B;--paper:#FFF7E3;--inkc:#1D1B16;--sage:#4A655E;--coral:#FF6B57;
+--bg:light-dark(#FFF7E3,#0C1D1A);--card:light-dark(#FFFFFF,#14302A);--ink:light-dark(#1D1B16,#FFF7E3);--muted:light-dark(#4A655E,#B9CCC4);--line:light-dark(#E8DDC2,#24443D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.draft{background:var(--coral);color:var(--inkc);font-size:14px;padding:8px 20px;text-align:center}
+.draft[hidden]{display:none}
+.hero{background:var(--forest);color:var(--paper);padding:36px 0 44px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center}
+.name{margin:0;font-weight:700;color:var(--sun);font-size:17px}
+h1{font-size:clamp(34px,6.4vw,54px);line-height:1.1;margin:8px 0 14px;font-weight:900;letter-spacing:-.01em}
+.lede{margin:0 0 22px;font-size:18px;opacity:.95;max-width:30em}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border-radius:14px;background:var(--sun);color:var(--inkc);font-weight:900;font-size:18px;text-decoration:none}
+.cta small{display:block;font-weight:500;font-size:13px}
+.cta-wrap{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.cta-sub{font-size:14px;opacity:.85;margin:6px 0 0}
+.ghost{color:var(--paper);font-weight:700;font-size:16px;min-height:44px;display:inline-flex;align-items:center;padding:0 6px}
+.terms{margin:20px 0 0;font-size:15px;opacity:.9}
+.stage{position:relative;display:grid;justify-items:center}
+.rcard{background:var(--paper);color:var(--inkc);border-radius:22px;padding:20px 22px;width:min(100%,340px);box-shadow:0 18px 40px #00000040}
+.rcard .who{margin:0;font-size:16px;color:var(--sage);font-weight:700}
+.rcard .when{margin:2px 0 0;font-size:30px;font-weight:900;line-height:1.2}
+.rcard .meta{display:flex;justify-content:space-between;margin-top:12px;font-size:14px;color:var(--sage)}
+.dog{width:min(46%,170px);margin-top:-20px;position:relative}
+section{padding:56px 0}
+h2{font-size:clamp(26px,4.4vw,36px);line-height:1.2;margin:0 0 14px}
+.scene p{font-size:19px;max-width:34em;margin:0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.three div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.three h3{margin:0 0 6px;font-size:19px}
+.three p{margin:0;font-size:16px;color:var(--muted)}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--forest);color:var(--sun);font-weight:900;margin-bottom:10px}
+.price{background:var(--forest);color:var(--paper)}
+.price .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.big{font-size:clamp(40px,8vw,64px);font-weight:900;line-height:1;color:var(--sun);margin:0}
+.big small{font-size:20px;color:var(--paper);font-weight:700;margin-left:6px}
+.price ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.price li{padding-left:24px;position:relative}
+.price li::before{content:"";position:absolute;left:4px;top:.75em;width:9px;height:9px;border-radius:50%;background:var(--sun)}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;min-height:52px;display:flex;align-items:center}
+.faq p{margin:0 0 14px;color:var(--muted)}
+.last{text-align:center}
+.last .cta-wrap{justify-content:center}
+.last p{color:var(--muted);margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:14px;color:var(--muted)}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0}
+footer nav a{min-height:44px;display:inline-flex;align-items:center}
+.report{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.report .lead2{color:var(--muted);margin:0 0 12px}
+.paper{background:#fff;color:#1D1B16;border-radius:6px;box-shadow:0 12px 32px #0000002e;padding:18px 18px 14px;font-size:12px;line-height:1.5;position:relative}
+.paper .stamp{position:absolute;top:12px;right:12px;background:var(--coral);color:var(--inkc);font-weight:700;font-size:11px;padding:2px 8px;border-radius:99px}
+.paper h3{margin:0;font-size:16px;color:var(--forest)}
+.paper .ph{border-bottom:2px solid var(--forest);padding-bottom:6px;margin-bottom:8px;color:#4A655E}
+.paper h4{margin:10px 0 4px;font-size:12px;color:var(--forest)}
+.paper table{width:100%;border-collapse:collapse;font-size:11.5px}
+.paper th,.paper td{border-bottom:1px solid #E8DDC2;padding:3px 4px;text-align:right}
+.paper th:first-child,.paper td:first-child{text-align:left}
+.paper th{color:#4A655E;font-weight:500}
+.paper ul{margin:0;padding-left:16px}
+.paper .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.paper .disc{margin-top:10px;padding-top:6px;border-top:1px solid #E8DDC2;color:#4A655E;font-size:10.5px}
+.share{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:760px){.report{grid-template-columns:minmax(0,1fr)}.paper{font-size:11px;padding:14px 12px 12px}}
+@media(max-width:760px){
+.hero{padding:26px 0 34px}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:22px}
+.stage{order:-1;grid-template-columns:minmax(0,1fr) 108px;align-items:end;gap:6px}.rcard{width:100%;padding:14px 16px}.rcard .when{font-size:24px}.dog{width:108px;margin:0}
+.three{grid-template-columns:minmax(0,1fr)}.price .wrap{grid-template-columns:minmax(0,1fr)}
+section{padding:42px 0}.lede{font-size:17px}}
+</style>
+</head>
+<body>
+<p class="draft" id="draft">시안입니다. 공개 전에 고칠 곳: __TODO__</p>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="name">턴레터 · 반려동물 약 기록</p>
+      <h1>두 번 먹이는 실수 없이, 가족이 함께.</h1>
+      <p class="lede">마지막 투약 시각과 기록한 가족을 확인하세요. 매일 약을 먹는 개·고양이를 가족이 번갈아 챙길 때 쓰는 기록 앱이에요.</p>
+      <div class="cta-wrap">
+        <a class="cta" id="cta1" href="#">출시되면 알림 받기</a>
+        <a class="ghost" id="ghost1" href="#more">어떤 앱인지 보기</a>
+      </div>
+      <p class="cta-sub" id="ctasub1">구글 플레이에서 사전 등록해요. 결제되지 않아요.</p>
+      <p class="terms">안드로이드 · 1월 출시 예정 · 한 가족 한 번 24,900원, 여섯 명까지</p>
+    </div>
+    <div class="stage" aria-label="기록 카드 예시: 아빠가 기록한 아침 약, 7:32에 줬어요">
+      <div class="rcard">
+        <p class="who">아빠가 기록한 아침 약</p>
+        <p class="when">7:32에 줬어요</p>
+        <div class="meta"><span>가족 모두의 화면에 보여요</span></div>
+      </div>
+      <img class="dog" src="dog-record.png" alt="" width="170" height="170">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="scene" id="more">
+    <div class="wrap">
+      <h2>"아침 약, 벌써 줬나?"</h2>
+      <p>약을 꺼내 들고 멈춘 적 있나요. 엄마는 아빠가 줬다고 생각하고, 아빠는 엄마가 줬다고 생각하는 아침이요. 턴레터에서는 약을 준 사람이 한 번 누르면 "아빠가 기록한 아침 약 · 7:32에 줬어요"가 가족 모두의 화면에 남아요. 다음 사람은 약을 꺼내기 전에 그것부터 보면 돼요.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2>턴레터가 하는 일 세 가지</h2>
+      <div class="three">
+        <div><span class="num">1</span><h3>누가 언제 줬는지 먼저 확인</h3><p>같은 회차는 두 번 기록되지 않고, 정해 둔 간격보다 일찍 기록하면 한 번 더 물어봐요.</p></div>
+        <div><span class="num">2</span><h3>잘 때 숨, 30초 세기</h3><p>가슴이 오르내릴 때마다 화면을 누르면 30초 뒤 분당 호흡수가 저장돼요. 기준은 담당 수의사에게 받아 넣어 두세요.</p></div>
+        <div><span class="num">3</span><h3>병원에 가져갈 한 장</h3><p>투약·호흡수·체중·증상을 7일·30일·90일 중 고른 기간으로 PDF 한 장에 모아요. 가입하기 전에 앱에서 예시 리포트를 먼저 볼 수 있어요.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rep">
+    <div class="wrap report">
+      <div>
+        <h2>병원에 가져가는 한 장, 미리 보세요</h2>
+        <p class="lead2">진료실에서 "요즘 어땠어요?"라는 질문에 이 한 장으로 답할 수 있어요. 항목은 매번 같은 자리에 있어서 지난번과 비교하기 쉬워요. 밥·산책 기록은 넣지 않아요.</p>
+        <p class="lead2">이 예시는 가상 기록으로 만들었어요. 실제 앱에서는 기간을 7일·30일·90일 중에 골라요.</p>
+      </div>
+      <div class="paper" role="img" aria-label="가상 기록으로 만든 병원용 리포트 예시">
+        <span class="stamp">예시 · 가상 기록</span>
+        <div class="ph"><h3>병원용 돌봄 기록</h3>보리 · 강아지 · 약 11살 · 12월 1일 – 12월 30일 (30일)</div>
+        <h4>현재 약·월간관리</h4>
+        <ul><li>심장약 · 1정 · 매일 08:00, 20:00</li><li>심장사상충 예방약 · 1정 · 매월 1일 09:00</li></ul>
+        <h4>투약 기록</h4>
+        <table><thead><tr><th>항목</th><th>예정</th><th>완료</th><th>건너뜀</th><th>기록 없음</th></tr></thead>
+        <tbody><tr><td>심장약</td><td>60</td><td>57</td><td>1</td><td>2</td></tr><tr><td>예방약</td><td>1</td><td>1</td><td>0</td><td>0</td></tr></tbody></table>
+        <p style="margin:4px 0 0">추가 투약 1건 · 12월 9일</p>
+        <div class="two">
+          <div><h4>체중</h4>8.4kg → 8.3kg (−0.1kg)</div>
+          <div><h4>잘 때 호흡수</h4>최근 분당 24회 · 측정 12회</div>
+        </div>
+        <h4>증상</h4>
+        <table><thead><tr><th>증상</th><th>기록 일수</th><th>기간 전체</th><th>최근 7일</th><th>이전</th></tr></thead>
+        <tbody><tr><td>기침</td><td>9</td><td>합계 14</td><td>3</td><td>11</td></tr></tbody></table>
+        <h4>메모</h4>
+        <ul><li>12/27 저녁 산책 뒤 기침 두 번</li><li>12/15 사료를 남김, 다음 날은 다 먹음</li></ul>
+        <p class="disc">이 리포트는 보호자의 돌봄 기록이며 진단이 아닙니다. '기록 없음'은 아무것도 기록되지 않았다는 뜻이지 투약을 빠뜨렸다는 뜻이 아닙니다. 수의사의 지시를 따르세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="price">
+    <div class="wrap">
+      <div>
+        <h2>한 가족, 한 번 결제</h2>
+        <p class="big">24,900원<small>한 번</small></p>
+      </div>
+      <ul>
+        <li>산 사람을 포함해 보호자 여섯 명이 같은 기록을 봐요. 초대받은 가족은 따로 결제하지 않아요.</li>
+        <li>반려동물은 열 마리까지 등록할 수 있어요.</li>
+        <li>구독이 아니에요. 무료 체험은 없는 대신, 가입 전에 가격과 예시 리포트를 먼저 보여 드려요.</li>
+        <li>지금은 안드로이드 휴대폰만 돼요.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <h2>자주 묻는 질문</h2>
+      <details><summary>아이폰에서도 되나요?</summary><p>지금은 안드로이드만 돼요. 가족 중 아이폰을 쓰는 분이 있으면 아직 함께 쓸 수 없으니 설치 전에 확인해 주세요.</p></details>
+      <details><summary>무료 호흡수 앱도 있던데요?</summary><p>호흡수만 세신다면 무료 앱으로도 충분할 수 있어요. 턴레터는 가족 여럿이 누가 언제 약을 줬는지 함께 보고, 진료 때 기록을 한 장으로 가져가는 데 맞춰 만들었어요.</p></details>
+      <details><summary>무료 체험은 없나요?</summary><p>없어요. 대신 가입하기 전에 앱 안에서 가격과 예시 리포트를 먼저 볼 수 있어요. 결제는 한 가족 한 번이고, 초대받은 가족은 따로 결제하지 않아요.</p></details>
+      <details><summary>진단이나 약 용량도 알려 주나요?</summary><p>아니요. 턴레터는 보호자의 기록을 돕는 앱이에요. 약과 기준은 담당 수의사의 안내를 따라 주세요.</p></details>
+      <details id="faq-prereg"><summary>사전 등록하면 결제되나요?</summary><p>아니요. 출시되면 구글 플레이가 알려 줄 뿐이에요. 설치와 결제는 출시 뒤 직접 정하시면 돼요.</p></details>
+    </div>
+  </section>
+
+  <section class="last">
+    <div class="wrap">
+      <h2>1월, 안드로이드로 먼저 나와요</h2>
+      <div class="cta-wrap"><a class="cta" id="cta2" href="#">출시되면 알림 받기</a></div>
+      <p id="ctasub2">출시일에 소식을 받아 보세요.</p>
+      <p style="margin-top:22px">약을 같이 주는 가족이 있다면 이 페이지를 보내 주세요.</p>
+      <div class="cta-wrap"><button class="share" type="button" id="share">가족에게 이 페이지 보내기</button></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>턴레터는 보호자의 기록을 돕는 앱이고, 진단이나 약 용량을 알려 주지 않아요.</p>
+    <nav aria-label="정책">
+      <a id="l-privacy" href="#">개인정보처리방침</a>
+      <a id="l-terms" href="#">이용약관</a>
+      <a id="l-insta" href="#">인스타그램</a>
+      <a id="l-blog" href="#">블로그</a>
+    </nav>
+    <p id="operator">운영자 정보와 문의처는 개인정보처리방침에 있어요.</p>
+  </div>
+</footer>
+
+<script>
+{
+/* ===== 공개 전에 채울 값 ===== */
+const CONFIG = {
+  draft: true,                 // 공개할 때 false
+  prereg: false,               // 플레이 콘솔에서 사전 등록을 켰으면 true
+  launched: false,             // 출시일에 true
+  store: 'https://play.google.com/store/apps/details?id=com.turnletter.app&referrer=utm_source%3Dlanding%26utm_medium%3Dpage',
+  instagram: '',               // 예: https://www.instagram.com/계정이름/
+  blog: '',                    // 네이버 블로그 주소
+  privacy: 'https://moonhyungko.github.io/turnletter-policies/privacy/',
+  terms: 'https://moonhyungko.github.io/turnletter-policies/terms/',
+};
+/* ========================== */
+const $ = s => document.getElementById(s);
+const ok = u => /^https:\/\//.test(u || '');
+const todo = [];
+let label = '출시되면 알림 받기', href = '', sub1 = '', sub2 = '';
+if (CONFIG.launched) {
+  label = '구글 플레이에서 받기'; href = CONFIG.store;
+  sub1 = '한 가족 한 번 24,900원 · 가입 전에 예시 리포트를 먼저 볼 수 있어요.'; sub2 = sub1;
+  document.querySelector('.terms').textContent = '안드로이드 · 지금 받을 수 있어요 · 한 가족 한 번 24,900원, 여섯 명까지';
+  document.querySelector('.last h2').textContent = '안드로이드에서 지금 받을 수 있어요';
+  $('faq-prereg').hidden = true;
+} else if (CONFIG.prereg) {
+  href = CONFIG.store; sub1 = '구글 플레이에서 사전 등록해요. 결제되지 않아요.'; sub2 = '출시일에 구글 플레이가 알려 드려요.';
+} else {
+  label = '인스타그램에서 출시 소식 받기'; href = CONFIG.instagram;
+  sub1 = '출시일을 인스타그램에 가장 먼저 올려요.'; sub2 = sub1;
+  $('faq-prereg').hidden = true;
+  if (!ok(CONFIG.instagram)) todo.push('인스타그램 주소');
+}
+/* 들어온 곳 구분: 소개란·글 링크 끝에 ?from=instagram 처럼 붙이면 스토어 링크에 그대로 실어 보내요 */
+const from = (new URLSearchParams(location.search).get('from') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 20);
+if (href && href === CONFIG.store) href = href.replace(/utm_source%3D[^%&]*/, 'utm_source%3D' + (from ? 'landing_' + from : 'landing'));
+$('share').addEventListener('click', async () => {
+  const url = location.origin + location.pathname;
+  const data = {title: document.title, text: '가족이 같이 보는 반려동물 약 기록 앱이래요. 1월에 나온대요.', url};
+  const b = $('share');
+  try {
+    if (navigator.share) { await navigator.share(data); return; }
+    await navigator.clipboard.writeText(data.text + ' ' + url);
+    b.textContent = '주소를 복사했어요. 단톡방에 붙여 넣어 주세요.';
+  } catch (e) { if (e && e.name !== 'AbortError') b.textContent = '주소: ' + url; }
+});
+for (const id of ['cta1', 'cta2']) { const a = $(id); a.textContent = label; if (ok(href)) a.href = href; else a.removeAttribute('href'); }
+$('ctasub1').textContent = sub1; $('ctasub2').textContent = sub2;
+for (const [id, key, name] of [['l-privacy', 'privacy', '개인정보처리방침 주소'], ['l-terms', 'terms', '이용약관 주소'], ['l-insta', 'instagram', ''], ['l-blog', 'blog', '블로그 주소']]) {
+  const a = $(id);
+  if (ok(CONFIG[key])) a.href = CONFIG[key]; else { a.hidden = true; if (name && !todo.includes(name)) todo.push(name); }
+}
+
+if (CONFIG.draft) $('draft').textContent = `시안입니다. 공개 전에 채울 것: ${todo.join(', ')}.`;
+else $('draft').hidden = true;
+}
+</script>
+</body>
+</html>
