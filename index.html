@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>턴레터: 가족이 함께 보는 반려동물 약 기록</title>
-<meta name="claude:search" content="반려동물 약 기록 앱 턴레터의 출시 알림 페이지 시안입니다. 가족이 번갈아 약을 줄 때 누가 언제 줬는지 확인하는 기록 카드, 잘 때 호흡수 세기, 병원용 한 장 리포트를 소개하고 구글 플레이 사전 등록이나 인스타그램으로 출시 소식을 받게 합니다. 숲색 첫 화면과 종이색 본문의 앱 소개 랜딩 페이지입니다.">
+<meta name="claude:search" content="반려동물 약 기록 앱 턴레터의 출시 알림 페이지입니다. 가족이 번갈아 약을 줄 때 누가 언제 줬는지 확인하는 기록 카드, 잘 때 호흡수 세기, 병원용 한 장 리포트를 소개하고 구글 플레이 사전 등록이나 인스타그램으로 출시 소식을 받게 합니다. 숲색 첫 화면과 종이색 본문의 앱 소개 랜딩 페이지입니다.">
 <meta name="description" content="매일 약을 먹는 개·고양이를 가족이 번갈아 챙길 때, 약 주기 전에 누가 언제 줬는지 먼저 확인하는 기록 앱. 안드로이드 1월 출시 예정.">
 <meta property="og:title" content="턴레터: 가족이 함께 보는 반려동물 약 기록">
 <meta property="og:description" content="아침 약, 벌써 줬나? 약 주기 전에 누가 언제 줬는지 가족 모두 같은 화면에서 확인해요.">
@@ -218,7 +218,7 @@ section{padding:42px 0}.lede{font-size:17px}}
 {
 /* ===== 공개 전에 채울 값 ===== */
 const CONFIG = {
-  draft: true,                 // 공개할 때 false
+  draft: false,                // 공개할 때 false
   prereg: false,               // 플레이 콘솔에서 사전 등록을 켰으면 true
   launched: false,             // 출시일에 true
   store: 'https://play.google.com/store/apps/details?id=com.turnletter.app&referrer=utm_source%3Dlanding%26utm_medium%3Dpage',
@@ -240,11 +240,15 @@ if (CONFIG.launched) {
   $('faq-prereg').hidden = true;
 } else if (CONFIG.prereg) {
   href = CONFIG.store; sub1 = '구글 플레이에서 사전 등록해요. 결제되지 않아요.'; sub2 = '출시일에 구글 플레이가 알려 드려요.';
-} else {
+} else if (ok(CONFIG.instagram)) {
   label = '인스타그램에서 출시 소식 받기'; href = CONFIG.instagram;
   sub1 = '출시일을 인스타그램에 가장 먼저 올려요.'; sub2 = sub1;
   $('faq-prereg').hidden = true;
-  if (!ok(CONFIG.instagram)) todo.push('인스타그램 주소');
+} else {
+  /* 알릴 곳이 아직 없을 때: 이 페이지 자체가 출시일에 받는 곳이 된다 */
+  label = ''; href = '';
+  sub1 = '출시일에 이 페이지의 단추가 "구글 플레이에서 받기"로 바뀌어요. 주소를 저장하거나 가족 단톡방에 보내 두세요.'; sub2 = sub1;
+  $('faq-prereg').hidden = true;
 }
 /* 들어온 곳 구분: 소개란·글 링크 끝에 ?from=instagram 처럼 붙이면 스토어 링크에 그대로 실어 보내요 */
 const from = (new URLSearchParams(location.search).get('from') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 20);
@@ -257,9 +261,20 @@ $('share').addEventListener('click', async () => {
     if (navigator.share) { await navigator.share(data); return; }
     await navigator.clipboard.writeText(data.text + ' ' + url);
     b.textContent = '주소를 복사했어요. 단톡방에 붙여 넣어 주세요.';
-  } catch (e) { if (e && e.name !== 'AbortError') b.textContent = '주소: ' + url; }
+    if (!label) $('ctasub1').textContent = $('ctasub2').textContent = b.textContent;
+  } catch (e) { if (e && e.name !== 'AbortError') { b.textContent = '주소: ' + url; if (!label) $('ctasub1').textContent = $('ctasub2').textContent = b.textContent; } }
 });
-for (const id of ['cta1', 'cta2']) { const a = $(id); a.textContent = label; if (ok(href)) a.href = href; else a.removeAttribute('href'); }
+for (const id of ['cta1', 'cta2']) {
+  const a = $(id);
+  if (!label) {
+    /* 주 단추를 '가족에게 보내기'로 바꾼다 */
+    a.textContent = '가족에게 이 페이지 보내기'; a.setAttribute('role', 'button'); a.removeAttribute('href'); a.tabIndex = 0;
+    a.addEventListener('click', e => { e.preventDefault(); $('share').click(); });
+    a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('share').click(); } });
+    a.style.cursor = 'pointer';
+  } else { a.textContent = label; if (ok(href)) a.href = href; else a.removeAttribute('href'); }
+}
+if (!label) $('share').closest('.cta-wrap').previousElementSibling.hidden = $('share').closest('.cta-wrap').hidden = true;
 $('ctasub1').textContent = sub1; $('ctasub2').textContent = sub2;
 for (const [id, key, name] of [['l-privacy', 'privacy', '개인정보처리방침 주소'], ['l-terms', 'terms', '이용약관 주소'], ['l-insta', 'instagram', ''], ['l-blog', 'blog', '블로그 주소']]) {
   const a = $(id);
