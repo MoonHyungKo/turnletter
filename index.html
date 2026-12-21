@@ -211,6 +211,7 @@ section{padding:42px 0}.lede{font-size:17px}}
       <a id="l-blog" href="#">블로그</a>
     </nav>
     <p id="operator">운영자 정보와 문의처는 개인정보처리방침에 있어요.</p>
+    <p id="counting" hidden>이 페이지는 GoatCounter로 방문 수와 단추를 누른 횟수를 세요. 쿠키는 쓰지 않아요. 들어온 경로, 접속한 나라와 지역, 브라우저와 기기 종류, 화면 크기는 합계로만 남아요. IP 주소는 같은 사람이 다시 온 것인지 가리는 데만 최대 8시간 쓰고 저장하지 않아요. <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter 개인정보 안내(영어)</a></p>
   </div>
 </footer>
 
@@ -226,6 +227,7 @@ const CONFIG = {
   blog: '',                    // 네이버 블로그 주소
   privacy: 'https://moonhyungko.github.io/turnletter-policies/privacy/',
   terms: 'https://moonhyungko.github.io/turnletter-policies/terms/',
+  goatcounter: 'turnletter',   // 방문 수 세기(GoatCounter) 사이트 코드. 예: turnletter. 비어 있으면 아무것도 보내지 않음
 };
 /* ========================== */
 const $ = s => document.getElementById(s);
@@ -252,8 +254,20 @@ if (CONFIG.launched) {
 }
 /* 들어온 곳 구분: 소개란·글 링크 끝에 ?from=instagram 처럼 붙이면 스토어 링크에 그대로 실어 보내요 */
 const from = (new URLSearchParams(location.search).get('from') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 20);
+/* 방문 수 세기(GoatCounter). 집계 스크립트는 주소의 꼬리표를 전부 보내므로, 켜기 전에 ?from= 만 남기고 지워요 */
+const track = name => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: name + (from ? '-' + from : ''), event: true}); } catch (e) {} };
+if (/^[a-z0-9-]{2,40}$/.test(CONFIG.goatcounter || '')) {
+  const here = location.pathname + (from ? '?from=' + from : '');
+  if (location.pathname + location.search !== here) try { history.replaceState(null, '', here + location.hash); } catch (e) {}
+  window.goatcounter = {path: here};
+  $('counting').hidden = false;
+  const gc = document.createElement('script'); gc.async = true; gc.src = 'https://gc.zgo.at/count.js';
+  gc.dataset.goatcounter = 'https://' + CONFIG.goatcounter + '.goatcounter.com/count';
+  document.head.appendChild(gc);
+}
 if (href && href === CONFIG.store) href = href.replace(/utm_source%3D[^%&]*/, 'utm_source%3D' + (from ? 'landing_' + from : 'landing'));
 $('share').addEventListener('click', async () => {
+  track('share');
   const url = location.origin + location.pathname;
   const data = {title: document.title, text: '가족이 같이 보는 반려동물 약 기록 앱이래요. 1월에 나온대요.', url};
   const b = $('share');
@@ -272,7 +286,7 @@ for (const id of ['cta1', 'cta2']) {
     a.addEventListener('click', e => { e.preventDefault(); $('share').click(); });
     a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('share').click(); } });
     a.style.cursor = 'pointer';
-  } else { a.textContent = label; if (ok(href)) a.href = href; else a.removeAttribute('href'); }
+  } else { a.textContent = label; if (ok(href)) a.href = href; else a.removeAttribute('href'); a.addEventListener('click', () => track(href === CONFIG.store ? 'store' : 'instagram')); }
 }
 if (!label) $('share').closest('.cta-wrap').previousElementSibling.hidden = $('share').closest('.cta-wrap').hidden = true;
 $('ctasub1').textContent = sub1; $('ctasub2').textContent = sub2;
