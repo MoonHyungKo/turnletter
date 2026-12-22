@@ -3,12 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>턴레터: 가족이 함께 보는 반려동물 약 기록</title>
-<meta name="claude:search" content="반려동물 약 기록 앱 턴레터의 출시 알림 페이지입니다. 가족이 번갈아 약을 줄 때 누가 언제 줬는지 확인하는 기록 카드, 잘 때 호흡수 세기, 병원용 한 장 리포트를 소개하고 구글 플레이 사전 등록이나 인스타그램으로 출시 소식을 받게 합니다. 숲색 첫 화면과 종이색 본문의 앱 소개 랜딩 페이지입니다.">
-<meta name="description" content="매일 약을 먹는 개·고양이를 가족이 번갈아 챙길 때, 약 주기 전에 누가 언제 줬는지 먼저 확인하는 기록 앱. 안드로이드 1월 출시 예정.">
-<meta property="og:title" content="턴레터: 가족이 함께 보는 반려동물 약 기록">
+<title>턴레터: 가족이 함께 보는 강아지·고양이 약 기록 앱</title>
+<meta name="description" content="매일 약을 먹는 강아지·고양이를 가족이 번갈아 챙길 때, 약 주기 전에 누가 언제 줬는지 먼저 확인하는 기록 앱. 잘 때 호흡수와 병원용 한 장 리포트까지. 안드로이드 1월 출시 예정.">
+<meta property="og:title" content="턴레터: 가족이 함께 보는 강아지·고양이 약 기록 앱">
 <meta property="og:description" content="아침 약, 벌써 줬나? 약 주기 전에 누가 언제 줬는지 가족 모두 같은 화면에서 확인해요.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://moonhyungko.github.io/turnletter/">
+<meta property="og:site_name" content="턴레터">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://moonhyungko.github.io/turnletter/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="약 주기 전에, 누가 언제 줬는지 먼저 확인하는 턴레터">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#123F38">
+<link rel="canonical" href="https://moonhyungko.github.io/turnletter/">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://moonhyungko.github.io/turnletter/#org",
+   "name": "턴레터",
+   "url": "https://moonhyungko.github.io/turnletter/",
+   "logo": "https://moonhyungko.github.io/turnletter/icon.png",
+   "sameAs": [
+    "https://www.instagram.com/turnletter.app/",
+    "https://www.threads.com/@turnletter.app",
+    "https://blog.naver.com/turnletter"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://moonhyungko.github.io/turnletter/#site",
+   "name": "턴레터",
+   "url": "https://moonhyungko.github.io/turnletter/",
+   "inLanguage": "ko",
+   "publisher": {
+    "@id": "https://moonhyungko.github.io/turnletter/#org"
+   }
+  },
+  {
+   "@type": "MobileApplication",
+   "name": "턴레터",
+   "description": "매일 약을 먹는 강아지·고양이를 가족이 번갈아 챙길 때, 약 주기 전에 누가 언제 줬는지 먼저 확인하는 기록 앱. 잘 때 호흡수와 병원용 한 장 리포트까지. 안드로이드 1월 출시 예정.",
+   "operatingSystem": "Android",
+   "applicationCategory": "LifestyleApplication",
+   "inLanguage": "ko",
+   "url": "https://moonhyungko.github.io/turnletter/",
+   "image": "https://moonhyungko.github.io/turnletter/share.png",
+   "publisher": {
+    "@id": "https://moonhyungko.github.io/turnletter/#org"
+   }
+  }
+ ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
@@ -48,6 +101,7 @@ h2{font-size:clamp(26px,4.4vw,36px);line-height:1.2;margin:0 0 14px}
 .three div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
 .three h3{margin:0 0 6px;font-size:19px}
 .three p{margin:0;font-size:16px;color:var(--muted)}
+.three .more{margin-top:6px}.three .more a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:700}
 .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--forest);color:var(--sun);font-weight:900;margin-bottom:10px}
 .price{background:var(--forest);color:var(--paper)}
 .price .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
@@ -89,7 +143,7 @@ section{padding:42px 0}.lede{font-size:17px}}
 </style>
 </head>
 <body>
-<p class="draft" id="draft">시안입니다. 공개 전에 고칠 곳: __TODO__</p>
+<p class="draft" id="draft" hidden></p>
 
 <header class="hero">
   <div class="wrap">
@@ -98,10 +152,10 @@ section{padding:42px 0}.lede{font-size:17px}}
       <h1>두 번 먹이는 실수 없이, 가족이 함께.</h1>
       <p class="lede">마지막 투약 시각과 기록한 가족을 확인하세요. 매일 약을 먹는 개·고양이를 가족이 번갈아 챙길 때 쓰는 기록 앱이에요.</p>
       <div class="cta-wrap">
-        <a class="cta" id="cta1" href="#">출시되면 알림 받기</a>
+        <a class="cta" id="cta1" href="https://www.instagram.com/turnletter.app/">인스타그램에서 출시 소식 받기</a>
         <a class="ghost" id="ghost1" href="#more">어떤 앱인지 보기</a>
       </div>
-      <p class="cta-sub" id="ctasub1">구글 플레이에서 사전 등록해요. 결제되지 않아요.</p>
+      <p class="cta-sub" id="ctasub1">출시일을 인스타그램에 가장 먼저 올려요.</p>
       <p class="terms">안드로이드 · 1월 출시 예정 · 한 가족 한 번 24,900원, 여섯 명까지</p>
     </div>
     <div class="stage" aria-label="기록 카드 예시: 아빠가 기록한 아침 약, 7:32에 줬어요">
@@ -128,7 +182,7 @@ section{padding:42px 0}.lede{font-size:17px}}
       <h2>턴레터가 하는 일 세 가지</h2>
       <div class="three">
         <div><span class="num">1</span><h3>누가 언제 줬는지 먼저 확인</h3><p>같은 회차는 두 번 기록되지 않고, 정해 둔 간격보다 일찍 기록하면 한 번 더 물어봐요.</p></div>
-        <div><span class="num">2</span><h3>잘 때 숨, 30초 세기</h3><p>가슴이 오르내릴 때마다 화면을 누르면 30초 뒤 분당 호흡수가 저장돼요. 기준은 담당 수의사에게 받아 넣어 두세요.</p></div>
+        <div><span class="num">2</span><h3>잘 때 숨, 30초 세기</h3><p>가슴이 오르내릴 때마다 화면을 누르면 30초 뒤 분당 호흡수가 저장돼요. 기준은 담당 수의사에게 받아 넣어 두세요.</p><p class="more"><a href="https://blog.naver.com/turnletter/224527193627">집에서 수면 호흡수 세는 법 보기</a></p></div>
         <div><span class="num">3</span><h3>병원에 가져갈 한 장</h3><p>투약·호흡수·체중·증상을 7일·30일·90일 중 고른 기간으로 PDF 한 장에 모아요. 가입하기 전에 앱에서 예시 리포트를 먼저 볼 수 있어요.</p></div>
       </div>
     </div>
@@ -186,15 +240,15 @@ section{padding:42px 0}.lede{font-size:17px}}
       <details><summary>무료 호흡수 앱도 있던데요?</summary><p>호흡수만 세신다면 무료 앱으로도 충분할 수 있어요. 턴레터는 가족 여럿이 누가 언제 약을 줬는지 함께 보고, 진료 때 기록을 한 장으로 가져가는 데 맞춰 만들었어요.</p></details>
       <details><summary>무료 체험은 없나요?</summary><p>없어요. 대신 가입하기 전에 앱 안에서 가격과 예시 리포트를 먼저 볼 수 있어요. 결제는 한 가족 한 번이고, 초대받은 가족은 따로 결제하지 않아요.</p></details>
       <details><summary>진단이나 약 용량도 알려 주나요?</summary><p>아니요. 턴레터는 보호자의 기록을 돕는 앱이에요. 약과 기준은 담당 수의사의 안내를 따라 주세요.</p></details>
-      <details id="faq-prereg"><summary>사전 등록하면 결제되나요?</summary><p>아니요. 출시되면 구글 플레이가 알려 줄 뿐이에요. 설치와 결제는 출시 뒤 직접 정하시면 돼요.</p></details>
+      <details id="faq-prereg" hidden><summary>사전 등록하면 결제되나요?</summary><p>아니요. 출시되면 구글 플레이가 알려 줄 뿐이에요. 설치와 결제는 출시 뒤 직접 정하시면 돼요.</p></details>
     </div>
   </section>
 
   <section class="last">
     <div class="wrap">
       <h2>1월, 안드로이드로 먼저 나와요</h2>
-      <div class="cta-wrap"><a class="cta" id="cta2" href="#">출시되면 알림 받기</a></div>
-      <p id="ctasub2">출시일에 소식을 받아 보세요.</p>
+      <div class="cta-wrap"><a class="cta" id="cta2" href="https://www.instagram.com/turnletter.app/">인스타그램에서 출시 소식 받기</a></div>
+      <p id="ctasub2">출시일을 인스타그램에 가장 먼저 올려요.</p>
       <p style="margin-top:22px">약을 같이 주는 가족이 있다면 이 페이지를 보내 주세요.</p>
       <div class="cta-wrap"><button class="share" type="button" id="share">가족에게 이 페이지 보내기</button></div>
     </div>
@@ -205,10 +259,10 @@ section{padding:42px 0}.lede{font-size:17px}}
   <div class="wrap">
     <p>턴레터는 보호자의 기록을 돕는 앱이고, 진단이나 약 용량을 알려 주지 않아요.</p>
     <nav aria-label="정책">
-      <a id="l-privacy" href="#">개인정보처리방침</a>
-      <a id="l-terms" href="#">이용약관</a>
-      <a id="l-insta" href="#">인스타그램</a>
-      <a id="l-blog" href="#">블로그</a>
+      <a id="l-privacy" href="https://moonhyungko.github.io/turnletter-policies/privacy/">개인정보처리방침</a>
+      <a id="l-terms" href="https://moonhyungko.github.io/turnletter-policies/terms/">이용약관</a>
+      <a id="l-insta" href="https://www.instagram.com/turnletter.app/">인스타그램</a>
+      <a id="l-blog" href="https://blog.naver.com/turnletter">블로그</a>
     </nav>
     <p id="operator">운영자 정보와 문의처는 개인정보처리방침에 있어요.</p>
     <p id="counting" hidden>이 페이지는 GoatCounter로 방문 수, 단추를 누른 횟수와 그 결과(공유·복사)를 세요. 쿠키는 쓰지 않아요. 들어온 경로, 접속한 나라와 지역, 브라우저와 기기 종류, 화면 크기는 합계로만 남아요. IP 주소는 같은 사람이 다시 온 것인지 가리는 데만 최대 8시간 쓰고 저장하지 않아요. <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter 개인정보 안내(영어)</a></p>
@@ -224,7 +278,7 @@ const CONFIG = {
   launched: false,             // 출시일에 true
   store: 'https://play.google.com/store/apps/details?id=com.turnletter.app&referrer=utm_source%3Dlanding%26utm_medium%3Dpage',
   instagram: 'https://www.instagram.com/turnletter.app/',
-  blog: '',                    // 네이버 블로그 주소
+  blog: 'https://blog.naver.com/turnletter',   // 네이버 블로그 주소
   privacy: 'https://moonhyungko.github.io/turnletter-policies/privacy/',
   terms: 'https://moonhyungko.github.io/turnletter-policies/terms/',
   goatcounter: 'turnletter',   // 방문 수 세기(GoatCounter) 사이트 코드. 예: turnletter. 비어 있으면 아무것도 보내지 않음
@@ -241,6 +295,7 @@ if (CONFIG.launched) {
   document.querySelector('.last h2').textContent = '안드로이드에서 지금 받을 수 있어요';
   $('faq-prereg').hidden = true;
 } else if (CONFIG.prereg) {
+  $('faq-prereg').hidden = false;
   href = CONFIG.store; sub1 = '구글 플레이에서 사전 등록해요. 결제되지 않아요.'; sub2 = '출시일에 구글 플레이가 알려 드려요.';
 } else if (ok(CONFIG.instagram)) {
   label = '인스타그램에서 출시 소식 받기'; href = CONFIG.instagram;
