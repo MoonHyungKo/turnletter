@@ -93,7 +93,7 @@ h1{font-size:clamp(34px,6.4vw,54px);line-height:1.1;margin:8px 0 14px;font-weigh
 .rcard .who{margin:0;font-size:16px;color:var(--sage);font-weight:700}
 .rcard .when{margin:2px 0 0;font-size:30px;font-weight:900;line-height:1.2}
 .rcard .meta{display:flex;justify-content:space-between;margin-top:12px;font-size:14px;color:var(--sage)}
-.dog{width:min(46%,170px);margin-top:-20px;position:relative}
+.dog{width:176px;height:auto;aspect-ratio:440/300;justify-self:end;margin:0 calc((100% - min(100%,340px))/2 + 18px) -15px 0;position:relative;z-index:1}
 section{padding:56px 0}
 h2{font-size:clamp(26px,4.4vw,36px);line-height:1.2;margin:0 0 14px}
 .scene p{font-size:19px;max-width:34em;margin:0}
@@ -121,23 +121,23 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0}
 footer nav a{min-height:44px;display:inline-flex;align-items:center}
 .report{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
 .report .lead2{color:var(--muted);margin:0 0 12px}
-.paper{background:#fff;color:#1D1B16;border-radius:6px;box-shadow:0 12px 32px #0000002e;padding:18px 18px 14px;font-size:12px;line-height:1.5;position:relative}
-.paper .stamp{position:absolute;top:12px;right:12px;background:var(--coral);color:var(--inkc);font-weight:700;font-size:11px;padding:2px 8px;border-radius:99px}
-.paper h3{margin:0;font-size:16px;color:var(--forest)}
-.paper .ph{border-bottom:2px solid var(--forest);padding-bottom:6px;margin-bottom:8px;color:#4A655E}
-.paper h4{margin:10px 0 4px;font-size:12px;color:var(--forest)}
-.paper table{width:100%;border-collapse:collapse;font-size:11.5px}
-.paper th,.paper td{border-bottom:1px solid #E8DDC2;padding:3px 4px;text-align:right}
-.paper th:first-child,.paper td:first-child{text-align:left}
-.paper th{color:#4A655E;font-weight:500}
-.paper ul{margin:0;padding-left:16px}
-.paper .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.paper .disc{margin-top:10px;padding-top:6px;border-top:1px solid #E8DDC2;color:#4A655E;font-size:10.5px}
+.paper{background:#fff;color:#1D1B16;border-radius:6px;box-shadow:0 12px 32px #0000002e;padding:20px 14px 16px;font-size:12.5px;line-height:1.45;word-break:keep-all;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+.pin{container-type:inline-size}.paper p{margin:0}.paper small{display:block;font-size:11px;font-weight:400;color:#5C6B66}
+.paper .stamp{float:right;background:var(--coral);color:var(--inkc);font-weight:700;font-size:11px;padding:2px 8px;border-radius:99px;margin:0 0 4px 8px}
+.paper h3{margin:0;clear:right;font-size:20px;line-height:1.3;color:#1D1B16}
+.paper .ph{border-bottom:2px solid var(--forest);padding-bottom:8px}.paper .ph small:first-of-type{color:var(--forest);font-weight:700}
+.paper h4{margin:18px 0 0;font-size:15px;color:var(--forest)}.paper h4 small{display:inline;margin-left:4px}
+.pr{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4px 10px;align-items:baseline;padding:8px 0;border-bottom:1px solid #DFE4E1}.pr>p>b{font-size:13.5px}.pr strong{font-size:18px;line-height:1.2}
+.pe{grid-column:2}.pe p{display:flex;gap:6px}.pe b{flex:0 0 72px}.pc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 0}.pc span{width:32px;font-size:10.5px;line-height:1.35;color:#5C6B66}.pc b{display:block;font-size:12.5px;color:#1D1B16}
+.pw{grid-column:1/-1}.pw svg{display:block;width:100%;height:auto}.p2{display:none}
+.paper .nt{list-style:none;margin:0;padding:0}.paper .nt li{display:flex;gap:8px;margin:0;padding:5px 0;border-bottom:1px solid #DFE4E1}.paper .nt span{flex:0 0 38px;color:#5C6B66}
+.paper .disc{margin:12px 0 0;color:#4A655E;font-size:11px}
+@container (min-width:430px){.pr{grid-template-columns:150px 124px minmax(0,1fr)}.pe,.pc{grid-column:3}.p1{display:none}.p2{display:block}}
 .share{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
-@media(max-width:760px){.report{grid-template-columns:minmax(0,1fr)}.paper{font-size:11px;padding:14px 12px 12px}}
+@media(max-width:760px){.report{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
 .hero{padding:26px 0 34px}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:22px}
-.stage{order:-1;grid-template-columns:minmax(0,1fr) 108px;align-items:end;gap:6px}.rcard{width:100%;padding:14px 16px}.rcard .when{font-size:24px}.dog{width:108px;margin:0}
+.stage{order:-1}.rcard{width:100%;padding:14px 16px}.rcard .when{font-size:24px}.dog{width:128px;margin:0 14px -11px 0}
 .three{grid-template-columns:minmax(0,1fr)}.price .wrap{grid-template-columns:minmax(0,1fr)}
 section{padding:42px 0}.lede{font-size:17px}}
 </style>
@@ -150,21 +150,21 @@ section{padding:42px 0}.lede{font-size:17px}}
     <div>
       <p class="name">턴레터 · 반려동물 약 기록</p>
       <h1>두 번 먹이는 실수 없이, 가족이 함께.</h1>
-      <p class="lede">마지막 투약 시각과 기록한 가족을 확인하세요. 매일 약을 먹는 개·고양이를 가족이 번갈아 챙길 때 쓰는 기록 앱이에요.</p>
+      <p class="lede">마지막 투약 시각과 기록한 가족을 확인하세요. 매일 약을 먹는 강아지·고양이를 가족이 번갈아 챙길 때 쓰는 기록 앱이에요.</p>
       <div class="cta-wrap">
         <a class="cta" id="cta1" href="https://www.instagram.com/turnletter.app/">인스타그램에서 출시 소식 받기</a>
         <a class="ghost" id="ghost1" href="#more">어떤 앱인지 보기</a>
       </div>
       <p class="cta-sub" id="ctasub1">출시일을 인스타그램에 가장 먼저 올려요.</p>
-      <p class="terms">안드로이드 · 1월 출시 예정 · 한 가족 한 번 24,900원, 여섯 명까지</p>
+      <p class="terms">안드로이드 · 1월 출시 예정 · 한 가족 여섯 명까지</p>
     </div>
     <div class="stage" aria-label="기록 카드 예시: 아빠가 기록한 아침 약, 7:32에 줬어요">
+      <svg class="dog" viewBox="100 -262 440 300" aria-hidden="true" focusable="false"><clipPath id="dogtop"><rect x="60" y="-300" width="520" height="300"/></clipPath><g clip-path="url(#dogtop)"><rect x="202" y="-104" width="236" height="125" rx="50" fill="#F2A81D"/><g transform="translate(320 3) scale(2.08)"><g transform="translate(-120 -208) scale(1)"><rect x="40" y="82" width="160" height="126" rx="50" fill="#FFD43B"/><ellipse cx="120" cy="184" rx="30" ry="18" fill="#FFE9A6"/><path d="M52 92 C30 86 14 104 16 134 C18 164 28 186 42 188 C56 190 60 172 58 152 C57 132 60 110 52 92Z" fill="#F2A81D"/><path d="M188 92 C210 86 226 104 224 134 C222 164 212 186 198 188 C184 190 180 172 182 152 C183 132 180 110 188 92Z" fill="#F2A81D"/><rect x="60" y="112" width="46" height="48" rx="16" fill="#93570A"/><rect x="66.0" y="126.5" width="34" height="19" rx="9.5" fill="#FFFFFF"/><path d="M83 126.5 H75.5 A9.5 9.5 0 0 0 75.5 145.5 H83Z" fill="#FF6B57"/><rect x="134" y="112" width="46" height="48" rx="16" fill="#93570A"/><rect x="140.0" y="126.5" width="34" height="19" rx="9.5" fill="#FFFFFF"/><path d="M157 126.5 H149.5 A9.5 9.5 0 0 0 149.5 145.5 H157Z" fill="#FF6B57"/><path d="M111 169 H129 Q129 174 120 178 Q111 174 111 169Z" fill="#1D1B16"/><path d="M120 178 V182 M120 182 Q114 189 106 184 M120 182 Q126 189 134 184" fill="none" stroke="#1D1B16" stroke-width="3.6" stroke-linecap="round"/></g></g></g><g transform="translate(203 0) scale(1)"><path d="M-38 -3 C-38 -41 38 -41 38 -3 V8 C38 43 -38 43 -38 8Z" fill="#FFD43B"/><path d="M-12 29 Q-14 21 -11 15 M12 29 Q10 21 13 15" fill="none" stroke="#D98A17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(437 0) scale(1)"><path d="M-38 -3 C-38 -41 38 -41 38 -3 V8 C38 43 -38 43 -38 8Z" fill="#FFD43B"/><path d="M-12 29 Q-14 21 -11 15 M12 29 Q10 21 13 15" fill="none" stroke="#D98A17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
       <div class="rcard">
         <p class="who">아빠가 기록한 아침 약</p>
         <p class="when">7:32에 줬어요</p>
         <div class="meta"><span>가족 모두의 화면에 보여요</span></div>
       </div>
-      <img class="dog" src="dog-record.png" alt="" width="170" height="170">
     </div>
   </div>
 </header>
@@ -173,7 +173,7 @@ section{padding:42px 0}.lede{font-size:17px}}
   <section class="scene" id="more">
     <div class="wrap">
       <h2>"아침 약, 벌써 줬나?"</h2>
-      <p>약을 꺼내 들고 멈춘 적 있나요. 엄마는 아빠가 줬다고 생각하고, 아빠는 엄마가 줬다고 생각하는 아침이요. 턴레터에서는 약을 준 사람이 한 번 누르면 "아빠가 기록한 아침 약 · 7:32에 줬어요"가 가족 모두의 화면에 남아요. 다음 사람은 약을 꺼내기 전에 그것부터 보면 돼요.</p>
+      <p>약을 꺼내 들고 멈춘 적 있나요? 엄마는 아빠가 준 줄 알고, 아빠는 엄마가 준 줄 알 때가 있어요. 턴레터에서는 약을 준 사람이 한 번 누르면 "아빠가 기록한 아침 약 · 7:32에 줬어요"라는 기록이 가족 모두의 화면에 남아요. 다른 사람은 약을 꺼내기 전에 기록부터 확인하면 돼요.</p>
     </div>
   </section>
 
@@ -191,30 +191,23 @@ section{padding:42px 0}.lede{font-size:17px}}
   <section class="rep">
     <div class="wrap report">
       <div>
-        <h2>병원에 가져가는 한 장, 미리 보세요</h2>
-        <p class="lead2">진료실에서 "요즘 어땠어요?"라는 질문에 이 한 장으로 답할 수 있어요. 항목은 매번 같은 자리에 있어서 지난번과 비교하기 쉬워요. 밥·산책 기록은 넣지 않아요.</p>
-        <p class="lead2">이 예시는 가상 기록으로 만들었어요. 실제 앱에서는 기간을 7일·30일·90일 중에 골라요.</p>
+        <h2>병원에 가져가는 한 장, <span style="white-space:nowrap">미리 보세요</span></h2>
+        <p class="lead2">진료실에서 "요즘 어땠어요?"라는 질문에 이 한 장으로 답할 수 있어요. 약을 주지 않았거나 기록이 없는 날, 호흡수와 체중을 잰 날, 증상이 있던 날만 날짜와 함께 적어요. 밥·산책 기록은 넣지 않아요.</p>
+        <p class="lead2">이 예시는 가상 기록으로 만들었어요. 실제 앱에서는 기간을 <span style="white-space:nowrap">7일·30일·90일</span> 중에 골라요. 약이 아주 많으면 두 장이 될 수 있어요.</p>
       </div>
-      <div class="paper" role="img" aria-label="가상 기록으로 만든 병원용 리포트 예시">
-        <span class="stamp">예시 · 가상 기록</span>
-        <div class="ph"><h3>병원용 돌봄 기록</h3>보리 · 강아지 · 약 11살 · 12월 1일 – 12월 30일 (30일)</div>
-        <h4>현재 약·월간관리</h4>
-        <ul><li>심장약 · 1정 · 매일 08:00, 20:00</li><li>심장사상충 예방약 · 1정 · 매월 1일 09:00</li></ul>
-        <h4>투약 기록</h4>
-        <table><thead><tr><th>항목</th><th>예정</th><th>완료</th><th>건너뜀</th><th>기록 없음</th></tr></thead>
-        <tbody><tr><td>심장약</td><td>60</td><td>57</td><td>1</td><td>2</td></tr><tr><td>예방약</td><td>1</td><td>1</td><td>0</td><td>0</td></tr></tbody></table>
-        <p style="margin:4px 0 0">추가 투약 1건 · 12월 9일</p>
-        <div class="two">
-          <div><h4>체중</h4>8.4kg → 8.3kg (−0.1kg)</div>
-          <div><h4>잘 때 호흡수</h4>최근 분당 24회 · 측정 12회</div>
-        </div>
-        <h4>증상</h4>
-        <table><thead><tr><th>증상</th><th>기록 일수</th><th>기간 전체</th><th>최근 7일</th><th>이전</th></tr></thead>
-        <tbody><tr><td>기침</td><td>9</td><td>합계 14</td><td>3</td><td>11</td></tr></tbody></table>
-        <h4>메모</h4>
-        <ul><li>12/27 저녁 산책 뒤 기침 두 번</li><li>12/15 사료를 남김, 다음 날은 다 먹음</li></ul>
-        <p class="disc">이 리포트는 보호자의 돌봄 기록이며 진단이 아닙니다. '기록 없음'은 아무것도 기록되지 않았다는 뜻이지 투약을 빠뜨렸다는 뜻이 아닙니다. 수의사의 지시를 따르세요.</p>
-      </div>
+      <div class="paper" role="group" aria-label="가상 기록으로 만든 병원용 리포트 예시"><div class="pin">
+        <div class="ph"><span class="stamp">예시 · 가상 기록</span><small>병원용 돌봄 기록</small><h3>보리 · 강아지 · 약 11살</h3>2026년 12월 1일 – 12월 30일 (30일)<small>만든 날 12월 30일 · 한국 시간</small></div>
+        <h4>약·월간관리</h4>
+        <div class="pr"><p><b>심장약 1정</b><small>매일 오전 8:00, 오후 8:00</small></p><p>60회 중 <strong>57회</strong> 투약<small>마지막 12/30 오후 8:05</small></p><div class="pe"><p><b>미투약 1회</b><span>12/15</span></p><p><b>기록 없음 2회</b><span>12/11, 12/22</span></p><p><b>추가 투약 1회</b><span>12/9</span></p></div></div>
+        <div class="pr"><p><b>심장사상충 예방약 1정</b><small>매월 1일 오전 9:00</small></p><p><strong>1회</strong> 완료<small>마지막 12/1 오전 9:10</small></p></div>
+        <h4>건강 기록 <small>잰 날과 증상이 있었던 날만 적었습니다.</small></h4>
+        <div class="pr"><p><b>수면 호흡수</b></p><p>22 → <strong>24</strong> 회/분<small>12번 측정 · 22~26회</small></p><div class="pw" role="img" aria-label="수면 호흡수 그래프. 12월 2일 22회, 12월 5일 22회, 12월 7일 23회, 12월 10일 24회, 12월 13일 23회, 12월 15일 25회, 12월 18일 26회, 12월 20일 25회, 12월 23일 25회, 12월 25일 24회, 12월 27일 25회, 12월 29일 24회"><div class="p1"><svg viewBox="0 0 300 66" text-anchor="middle" aria-hidden="true"><path d="M0 51.1H300" stroke="#C9CFCC" stroke-width=".7"/><path d="M22.4 37.7L50.8 37.7L69.7 34.5L98.0 31.4L126.4 34.5L145.3 28.2L173.6 25.0L192.5 28.2L220.9 28.2L239.8 31.4L258.7 28.2L277.6 31.4" fill="none" stroke="#9DB5AE" stroke-width="1.5" stroke-linejoin="round"/><circle cx="22.4" cy="37.7" r="2.7" fill="#123F38"/><text x="22.4" y="31.1" font-size="11" font-weight="700" fill="#1D1B16">22</text><text x="22.4" y="64" font-size="10.1" fill="#5C6B66">12/2</text><circle cx="50.8" cy="37.7" r="2.7" fill="#123F38"/><text x="50.8" y="31.1" font-size="11" font-weight="700" fill="#1D1B16">22</text><text x="50.8" y="64" font-size="10.1" fill="#5C6B66">5</text><circle cx="69.7" cy="34.5" r="2.7" fill="#123F38"/><text x="69.7" y="27.9" font-size="11" font-weight="700" fill="#1D1B16">23</text><text x="69.7" y="64" font-size="10.1" fill="#5C6B66">7</text><circle cx="98.0" cy="31.4" r="2.7" fill="#123F38"/><text x="98.0" y="24.8" font-size="11" font-weight="700" fill="#1D1B16">24</text><text x="98.0" y="64" font-size="10.1" fill="#5C6B66">10</text><circle cx="126.4" cy="34.5" r="2.7" fill="#123F38"/><text x="126.4" y="27.9" font-size="11" font-weight="700" fill="#1D1B16">23</text><text x="126.4" y="64" font-size="10.1" fill="#5C6B66">13</text><circle cx="145.3" cy="28.2" r="2.7" fill="#123F38"/><text x="145.3" y="21.6" font-size="11" font-weight="700" fill="#1D1B16">25</text><text x="145.3" y="64" font-size="10.1" fill="#5C6B66">15</text><circle cx="173.6" cy="25.0" r="2.7" fill="#123F38"/><text x="173.6" y="18.4" font-size="11" font-weight="700" fill="#1D1B16">26</text><text x="173.6" y="64" font-size="10.1" fill="#5C6B66">18</text><circle cx="192.5" cy="28.2" r="2.7" fill="#123F38"/><text x="192.5" y="21.6" font-size="11" font-weight="700" fill="#1D1B16">25</text><text x="192.5" y="64" font-size="10.1" fill="#5C6B66">20</text><circle cx="220.9" cy="28.2" r="2.7" fill="#123F38"/><text x="220.9" y="21.6" font-size="11" font-weight="700" fill="#1D1B16">25</text><text x="220.9" y="64" font-size="10.1" fill="#5C6B66">23</text><circle cx="239.8" cy="31.4" r="2.7" fill="#123F38"/><text x="239.8" y="24.8" font-size="11" font-weight="700" fill="#1D1B16">24</text><text x="239.8" y="64" font-size="10.1" fill="#5C6B66">25</text><circle cx="258.7" cy="28.2" r="2.7" fill="#123F38"/><text x="258.7" y="21.6" font-size="11" font-weight="700" fill="#1D1B16">25</text><text x="258.7" y="64" font-size="10.1" fill="#5C6B66">27</text><circle cx="277.6" cy="31.4" r="2.7" fill="#123F38"/><text x="277.6" y="24.8" font-size="11" font-weight="700" fill="#1D1B16">24</text><text x="277.6" y="64" font-size="10.1" fill="#5C6B66">29</text></svg></div><div class="p2"><svg viewBox="0 0 500 66" text-anchor="middle" aria-hidden="true"><path d="M0 50.5H500" stroke="#C9CFCC" stroke-width=".7"/><path d="M32.1 37.1L80.6 37.1L112.8 34.2L161.2 31.3L209.7 34.2L241.9 28.3L290.3 25.4L322.6 28.3L371.0 28.3L403.3 31.3L435.6 28.3L467.9 31.3" fill="none" stroke="#9DB5AE" stroke-width="1.5" stroke-linejoin="round"/><circle cx="32.1" cy="37.1" r="2.7" fill="#123F38"/><text x="32.1" y="30.2" font-size="11.5" font-weight="700" fill="#1D1B16">22</text><text x="32.1" y="64" font-size="10.6" fill="#5C6B66">12/2</text><circle cx="80.6" cy="37.1" r="2.7" fill="#123F38"/><text x="80.6" y="30.2" font-size="11.5" font-weight="700" fill="#1D1B16">22</text><text x="80.6" y="64" font-size="10.6" fill="#5C6B66">12/5</text><circle cx="112.8" cy="34.2" r="2.7" fill="#123F38"/><text x="112.8" y="27.3" font-size="11.5" font-weight="700" fill="#1D1B16">23</text><text x="112.8" y="64" font-size="10.6" fill="#5C6B66">12/7</text><circle cx="161.2" cy="31.3" r="2.7" fill="#123F38"/><text x="161.2" y="24.4" font-size="11.5" font-weight="700" fill="#1D1B16">24</text><text x="161.2" y="64" font-size="10.6" fill="#5C6B66">12/10</text><circle cx="209.7" cy="34.2" r="2.7" fill="#123F38"/><text x="209.7" y="27.3" font-size="11.5" font-weight="700" fill="#1D1B16">23</text><text x="209.7" y="64" font-size="10.6" fill="#5C6B66">12/13</text><circle cx="241.9" cy="28.3" r="2.7" fill="#123F38"/><text x="241.9" y="21.4" font-size="11.5" font-weight="700" fill="#1D1B16">25</text><text x="241.9" y="64" font-size="10.6" fill="#5C6B66">12/15</text><circle cx="290.3" cy="25.4" r="2.7" fill="#123F38"/><text x="290.3" y="18.5" font-size="11.5" font-weight="700" fill="#1D1B16">26</text><text x="290.3" y="64" font-size="10.6" fill="#5C6B66">12/18</text><circle cx="322.6" cy="28.3" r="2.7" fill="#123F38"/><text x="322.6" y="21.4" font-size="11.5" font-weight="700" fill="#1D1B16">25</text><text x="322.6" y="64" font-size="10.6" fill="#5C6B66">12/20</text><circle cx="371.0" cy="28.3" r="2.7" fill="#123F38"/><text x="371.0" y="21.4" font-size="11.5" font-weight="700" fill="#1D1B16">25</text><text x="371.0" y="64" font-size="10.6" fill="#5C6B66">12/23</text><circle cx="403.3" cy="31.3" r="2.7" fill="#123F38"/><text x="403.3" y="24.4" font-size="11.5" font-weight="700" fill="#1D1B16">24</text><text x="403.3" y="64" font-size="10.6" fill="#5C6B66">12/25</text><circle cx="435.6" cy="28.3" r="2.7" fill="#123F38"/><text x="435.6" y="21.4" font-size="11.5" font-weight="700" fill="#1D1B16">25</text><text x="435.6" y="64" font-size="10.6" fill="#5C6B66">12/27</text><circle cx="467.9" cy="31.3" r="2.7" fill="#123F38"/><text x="467.9" y="24.4" font-size="11.5" font-weight="700" fill="#1D1B16">24</text><text x="467.9" y="64" font-size="10.6" fill="#5C6B66">12/29</text></svg></div></div></div>
+        <div class="pr"><p><b>체중</b></p><p>8.4 → <strong>8.3</strong> kg<small>−0.1 kg</small></p><div class="pc"><span><b>8.4</b>12/2</span><span><b>8.4</b>12/16</span><span><b>8.3</b>12/28</span></div></div>
+        <div class="pr"><p><b>기침</b></p><p><strong>14회</strong><small>있었던 날 9일</small></p><div class="pc"><span><b>2회</b>12/2</span><span><b>1회</b>12/5</span><span><b>2회</b>12/7</span><span><b>2회</b>12/10</span><span><b>1회</b>12/13</span><span><b>1회</b>12/15</span><span><b>2회</b>12/20</span><span><b>1회</b>12/25</span><span><b>2회</b>12/27</span></div></div>
+        <h4>특이사항과 메모 <small>식욕은 ‘부족’이나 <span style="white-space:nowrap">‘없음’으로</span> 기록한 날만 적었습니다.</small></h4>
+        <ul class="nt"><li><span>12/15</span><p><b>식욕 부족</b> · 사료를 절반쯤 남김</p></li><li><span>12/16</span><p>사료를 다시 다 먹음</p></li><li><span>12/27</span><p>산책을 평소보다 짧게 함</p></li></ul>
+        <p class="disc">이 리포트는 보호자의 돌봄 기록이며 진단이 아닙니다. '기록 없음'은 아무것도 기록되지 않았다는 뜻이지 투약을 빠뜨렸다는 뜻이 아닙니다. 수의사의 지시를 따르세요. 턴레터는 보호자 기록 앱이며 의료·용량 조언을 하지 않습니다.</p>
+      </div></div>
     </div>
   </section>
 
@@ -225,9 +218,9 @@ section{padding:42px 0}.lede{font-size:17px}}
         <p class="big">24,900원<small>한 번</small></p>
       </div>
       <ul>
-        <li>산 사람을 포함해 보호자 여섯 명이 같은 기록을 봐요. 초대받은 가족은 따로 결제하지 않아요.</li>
+        <li>결제한 분을 포함해 보호자 여섯 명까지 같은 기록을 볼 수 있어요. 초대받은 가족은 따로 결제하지 않아요.</li>
         <li>반려동물은 열 마리까지 등록할 수 있어요.</li>
-        <li>구독이 아니에요. 무료 체험은 없는 대신, 가입 전에 가격과 예시 리포트를 먼저 보여 드려요.</li>
+        <li>가입하기 전에 가격과 예시 리포트를 먼저 볼 수 있어요.</li>
         <li>지금은 안드로이드 휴대폰만 돼요.</li>
       </ul>
     </div>
@@ -290,8 +283,8 @@ const todo = [];
 let label = '출시되면 알림 받기', href = '', sub1 = '', sub2 = '';
 if (CONFIG.launched) {
   label = '구글 플레이에서 받기'; href = CONFIG.store;
-  sub1 = '한 가족 한 번 24,900원 · 가입 전에 예시 리포트를 먼저 볼 수 있어요.'; sub2 = sub1;
-  document.querySelector('.terms').textContent = '안드로이드 · 지금 받을 수 있어요 · 한 가족 한 번 24,900원, 여섯 명까지';
+  sub1 = '가입 전에 가격과 예시 리포트를 먼저 볼 수 있어요.'; sub2 = '한 가족 한 번 24,900원 · 가입 전에 예시 리포트를 먼저 볼 수 있어요.';
+  document.querySelector('.terms').textContent = '안드로이드 · 지금 받을 수 있어요 · 한 가족 여섯 명까지';
   document.querySelector('.last h2').textContent = '안드로이드에서 지금 받을 수 있어요';
   $('faq-prereg').hidden = true;
 } else if (CONFIG.prereg) {
