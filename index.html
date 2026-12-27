@@ -77,23 +77,22 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .draft{background:var(--coral);color:var(--inkc);font-size:14px;padding:8px 20px;text-align:center}
 .draft[hidden]{display:none}
-.hero{background:var(--forest);color:var(--paper);padding:36px 0 44px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center}
-.name{margin:0;font-weight:700;color:var(--sun);font-size:17px}
-h1{font-size:clamp(34px,6.4vw,54px);line-height:1.1;margin:8px 0 14px;font-weight:900;letter-spacing:-.01em}
-.lede{margin:0 0 22px;font-size:18px;opacity:.95;max-width:30em}
+.hero{background:var(--forest);color:var(--paper);padding:64px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) min(420px,36vw);gap:clamp(28px,3.2vw,40px);align-items:center}
+.intro{padding-bottom:64px}
+.name{display:flex;align-items:center;gap:10px;margin:0 0 22px;font-size:17px;line-height:1.3}
+.name img{width:44px;height:44px;margin:-6px 0 -6px -8px}
+.name b{color:var(--sun);font-size:20px;margin-right:4px}
+h1{font-size:min(56px,5vw);line-height:1.18;margin:0 0 20px;font-weight:900;letter-spacing:-.02em}
+h1 span{display:block}
+.lede{margin:0 0 32px;font-size:19px;line-height:1.65;max-width:27em;text-wrap:balance}
+.phone{width:100%;align-self:end;background:#081714;border-radius:var(--r) var(--r) 0 0;--r:clamp(32px,3.6vw,46px);padding:10px 10px 0;box-shadow:0 0 0 1px #FFF7E32E}
+.phone img{display:block;width:100%;height:auto;border-radius:calc(var(--r) - 10px) calc(var(--r) - 10px) 0 0}
 .cta{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border-radius:14px;background:var(--sun);color:var(--inkc);font-weight:900;font-size:18px;text-decoration:none}
 .cta small{display:block;font-weight:500;font-size:13px}
-.cta-wrap{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.cta-wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
 .cta-sub{font-size:14px;opacity:.85;margin:6px 0 0}
-.ghost{color:var(--paper);font-weight:700;font-size:16px;min-height:44px;display:inline-flex;align-items:center;padding:0 6px}
-.terms{margin:20px 0 0;font-size:15px;opacity:.9}
-.stage{position:relative;display:grid;justify-items:center}
-.rcard{background:var(--paper);color:var(--inkc);border-radius:22px;padding:20px 22px;width:min(100%,340px);box-shadow:0 18px 40px #00000040}
-.rcard .who{margin:0;font-size:16px;color:var(--sage);font-weight:700}
-.rcard .when{margin:2px 0 0;font-size:30px;font-weight:900;line-height:1.2}
-.rcard .meta{display:flex;justify-content:space-between;margin-top:12px;font-size:14px;color:var(--sage)}
-.dog{width:176px;height:auto;aspect-ratio:440/300;justify-self:end;margin:0 calc((100% - min(100%,340px))/2 + 18px) -15px 0;position:relative;z-index:1}
+.terms{margin:0;font-size:16px}
 section{padding:56px 0}
 h2{font-size:clamp(26px,4.4vw,36px);line-height:1.2;margin:0 0 14px}
 .scene p{font-size:19px;max-width:34em;margin:0}
@@ -136,10 +135,13 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center}
 .share{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
 @media(max-width:760px){.report{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
-.hero{padding:26px 0 34px}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:22px}
-.stage{order:-1}.rcard{width:100%;padding:14px 16px}.rcard .when{font-size:24px}.dog{width:128px;margin:0 14px -11px 0}
 .three{grid-template-columns:minmax(0,1fr)}.price .wrap{grid-template-columns:minmax(0,1fr)}
-section{padding:42px 0}.lede{font-size:17px}}
+section{padding:42px 0}}
+@media(max-width:900px){.lede{font-size:17px;margin-bottom:24px}.name{margin-bottom:18px}h1{margin-bottom:14px}}
+@media(max-width:619px){
+.hero{padding-top:32px}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:32px}
+.intro{padding:0}h1{font-size:clamp(26px,8.6vw,48px)}
+.phone{max-width:420px;margin:0 auto;--r:42px}}
 </style>
 </head>
 <body>
@@ -147,25 +149,17 @@ section{padding:42px 0}.lede{font-size:17px}}
 
 <header class="hero">
   <div class="wrap">
-    <div>
-      <p class="name">턴레터 · 반려동물 약 기록</p>
-      <h1>두 번 먹이는 실수 없이, 가족이 함께.</h1>
-      <p class="lede">마지막 투약 시각과 기록한 가족을 확인하세요. 매일 약을 먹는 강아지·고양이를 가족이 번갈아 챙길 때 쓰는 기록 앱이에요.</p>
+    <div class="intro">
+      <p class="name"><img src="icon.png" alt="" width="192" height="192"><span><b>턴레터</b> 반려동물 약 기록 앱</span></p>
+      <h1><span>강아지·고양이 약,</span> <span>누가 언제 줬는지 한눈에</span></h1>
+      <p class="lede">약을 주기 전에 마지막 투약 시각과 <span style="white-space:nowrap">기록한 사람을</span> 가족이 함께 확인해요.</p>
       <div class="cta-wrap">
         <a class="cta" id="cta1" href="https://www.instagram.com/turnletter.app/">인스타그램에서 출시 소식 받기</a>
-        <a class="ghost" id="ghost1" href="#more">어떤 앱인지 보기</a>
+        <p class="terms">1월 안드로이드 출시 예정</p>
       </div>
-      <p class="cta-sub" id="ctasub1">출시일을 인스타그램에 가장 먼저 올려요.</p>
-      <p class="terms">안드로이드 · 1월 출시 예정 · 한 가족 여섯 명까지</p>
+      <p class="cta-sub" id="ctasub1" hidden></p>
     </div>
-    <div class="stage" aria-label="기록 카드 예시: 아빠가 기록한 아침 약, 7:32에 줬어요">
-      <svg class="dog" viewBox="100 -262 440 300" aria-hidden="true" focusable="false"><clipPath id="dogtop"><rect x="60" y="-300" width="520" height="300"/></clipPath><g clip-path="url(#dogtop)"><rect x="202" y="-104" width="236" height="125" rx="50" fill="#F2A81D"/><g transform="translate(320 3) scale(2.08)"><g transform="translate(-120 -208) scale(1)"><rect x="40" y="82" width="160" height="126" rx="50" fill="#FFD43B"/><ellipse cx="120" cy="184" rx="30" ry="18" fill="#FFE9A6"/><path d="M52 92 C30 86 14 104 16 134 C18 164 28 186 42 188 C56 190 60 172 58 152 C57 132 60 110 52 92Z" fill="#F2A81D"/><path d="M188 92 C210 86 226 104 224 134 C222 164 212 186 198 188 C184 190 180 172 182 152 C183 132 180 110 188 92Z" fill="#F2A81D"/><rect x="60" y="112" width="46" height="48" rx="16" fill="#93570A"/><rect x="66.0" y="126.5" width="34" height="19" rx="9.5" fill="#FFFFFF"/><path d="M83 126.5 H75.5 A9.5 9.5 0 0 0 75.5 145.5 H83Z" fill="#FF6B57"/><rect x="134" y="112" width="46" height="48" rx="16" fill="#93570A"/><rect x="140.0" y="126.5" width="34" height="19" rx="9.5" fill="#FFFFFF"/><path d="M157 126.5 H149.5 A9.5 9.5 0 0 0 149.5 145.5 H157Z" fill="#FF6B57"/><path d="M111 169 H129 Q129 174 120 178 Q111 174 111 169Z" fill="#1D1B16"/><path d="M120 178 V182 M120 182 Q114 189 106 184 M120 182 Q126 189 134 184" fill="none" stroke="#1D1B16" stroke-width="3.6" stroke-linecap="round"/></g></g></g><g transform="translate(203 0) scale(1)"><path d="M-38 -3 C-38 -41 38 -41 38 -3 V8 C38 43 -38 43 -38 8Z" fill="#FFD43B"/><path d="M-12 29 Q-14 21 -11 15 M12 29 Q10 21 13 15" fill="none" stroke="#D98A17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(437 0) scale(1)"><path d="M-38 -3 C-38 -41 38 -41 38 -3 V8 C38 43 -38 43 -38 8Z" fill="#FFD43B"/><path d="M-12 29 Q-14 21 -11 15 M12 29 Q10 21 13 15" fill="none" stroke="#D98A17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
-      <div class="rcard">
-        <p class="who">아빠가 기록한 아침 약</p>
-        <p class="when">7:32에 줬어요</p>
-        <div class="meta"><span>가족 모두의 화면에 보여요</span></div>
-      </div>
-    </div>
+    <div class="phone"><img src="app-today.webp" width="1080" height="1200" alt="턴레터 오늘 화면 예시. 마지막 투약은 오전 7:32, 엄마 기록. 다음 심장약 1정은 오후 7:30 예정이고 미투약과 투약 단추가 있어요."></div>
   </div>
 </header>
 
@@ -173,7 +167,7 @@ section{padding:42px 0}.lede{font-size:17px}}
   <section class="scene" id="more">
     <div class="wrap">
       <h2>"아침 약, 벌써 줬나?"</h2>
-      <p>약을 꺼내 들고 멈춘 적 있나요? 엄마는 아빠가 준 줄 알고, 아빠는 엄마가 준 줄 알 때가 있어요. 턴레터에서는 약을 준 사람이 한 번 누르면 "아빠가 기록한 아침 약 · 7:32에 줬어요"라는 기록이 가족 모두의 화면에 남아요. 다른 사람은 약을 꺼내기 전에 기록부터 확인하면 돼요.</p>
+      <p>약을 꺼내 들고 멈춘 적 있나요? 엄마는 아빠가 준 줄 알고, 아빠는 엄마가 준 줄 알 때가 있어요. 턴레터에서는 약을 준 사람이 한 번 누르면 "마지막 투약, <span style="white-space:nowrap">오전 7:32 · 엄마 기록"이</span> 가족 모두의 화면에 보여요. 다른 사람은 약을 꺼내기 전에 기록부터 확인하면 돼요.</p>
     </div>
   </section>
 
@@ -241,7 +235,7 @@ section{padding:42px 0}.lede{font-size:17px}}
     <div class="wrap">
       <h2>1월, 안드로이드로 먼저 나와요</h2>
       <div class="cta-wrap"><a class="cta" id="cta2" href="https://www.instagram.com/turnletter.app/">인스타그램에서 출시 소식 받기</a></div>
-      <p id="ctasub2">출시일을 인스타그램에 가장 먼저 올려요.</p>
+      <p id="ctasub2" hidden></p>
       <p style="margin-top:22px">약을 같이 주는 가족이 있다면 이 페이지를 보내 주세요.</p>
       <div class="cta-wrap"><button class="share" type="button" id="share">가족에게 이 페이지 보내기</button></div>
     </div>
@@ -284,7 +278,7 @@ let label = '출시되면 알림 받기', href = '', sub1 = '', sub2 = '';
 if (CONFIG.launched) {
   label = '구글 플레이에서 받기'; href = CONFIG.store;
   sub1 = '가입 전에 가격과 예시 리포트를 먼저 볼 수 있어요.'; sub2 = '한 가족 한 번 24,900원 · 가입 전에 예시 리포트를 먼저 볼 수 있어요.';
-  document.querySelector('.terms').textContent = '안드로이드 · 지금 받을 수 있어요 · 한 가족 여섯 명까지';
+  document.querySelector('.terms').textContent = '안드로이드에서 지금 받을 수 있어요';
   document.querySelector('.last h2').textContent = '안드로이드에서 지금 받을 수 있어요';
   $('faq-prereg').hidden = true;
 } else if (CONFIG.prereg) {
@@ -292,7 +286,6 @@ if (CONFIG.launched) {
   href = CONFIG.store; sub1 = '구글 플레이에서 사전 등록해요. 결제되지 않아요.'; sub2 = '출시일에 구글 플레이가 알려 드려요.';
 } else if (ok(CONFIG.instagram)) {
   label = '인스타그램에서 출시 소식 받기'; href = CONFIG.instagram;
-  sub1 = '출시일을 인스타그램에 가장 먼저 올려요.'; sub2 = sub1;
   $('faq-prereg').hidden = true;
 } else {
   /* 알릴 곳이 아직 없을 때: 이 페이지 자체가 출시일에 받는 곳이 된다 */
@@ -345,6 +338,7 @@ for (const id of ['cta1', 'cta2']) {
 }
 if (!label) $('share').closest('.cta-wrap').previousElementSibling.hidden = $('share').closest('.cta-wrap').hidden = true;
 $('ctasub1').textContent = sub1; $('ctasub2').textContent = sub2;
+$('ctasub1').hidden = !sub1; $('ctasub2').hidden = !sub2;
 for (const [id, key, name] of [['l-privacy', 'privacy', '개인정보처리방침 주소'], ['l-terms', 'terms', '이용약관 주소'], ['l-insta', 'instagram', ''], ['l-blog', 'blog', '블로그 주소']]) {
   const a = $(id);
   if (ok(CONFIG[key])) a.href = CONFIG[key]; else { a.hidden = true; if (name && !todo.includes(name)) todo.push(name); }
